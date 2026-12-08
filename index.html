@@ -850,9 +850,10 @@
 <div class="cursor-dot" aria-hidden="true"><i></i></div>
 
 <script>
-  // Form submissions are emailed to hello@medvantage.uk via FormSubmit (formsubmit.co).
-  // The very first submission triggers an activation email to that inbox: click the link in it once.
-  const FORM_ENDPOINT = "https://formsubmit.co/ajax/hello@medvantage.uk";
+  // Form submissions are emailed to hello@medvantage.uk via Web3Forms (web3forms.com).
+  // The access key is public by design: it only lets this form send to that inbox.
+  const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  const FORM_KEY = "1ace665a-7b0e-4d36-8f74-16a13f82d5fe";
 
   const root = document.documentElement;
   root.classList.add("js");
@@ -932,10 +933,10 @@
     const data = Object.fromEntries(fd.entries());
     if (form.querySelector("#f-hp").value) { form.hidden = true; thanks.hidden = false; return; } // bot trap
     delete data._honey;
-    data._subject = `Website enquiry: ${data.practice}`;
-    data._replyto = data.email;
-    data._template = "table";
-    data._captcha = "false";
+    data.access_key = FORM_KEY;
+    data.subject = `Website enquiry: ${data.practice}`;
+    data.from_name = "MedVantage website";
+    data.replyto = data.email;
     if (FORM_ENDPOINT) {
       submit.disabled = true; submit.textContent = "Sending…";
       try {
